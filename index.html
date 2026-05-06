@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Опитування — Ігрова індустрія</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <div class="app-container">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-icon">🎮</div>
+      <div class="header-text">
+        <h1>Ігрова індустрія</h1>
+        <p>Поділіться своєю думкою — 5 питань</p>
+      </div>
+      <div class="progress-wrap">
+        <svg class="progress-ring" viewBox="0 0 44 44">
+          <circle class="ring-bg" cx="22" cy="22" r="18"/>
+          <circle class="ring-fill" id="ringFill" cx="22" cy="22" r="18"
+                  stroke-dasharray="113.1" stroke-dashoffset="113.1"/>
+        </svg>
+        <span id="progressLabel" class="progress-label">0/5</span>
+      </div>
+    </header>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+
+    <!-- FORM -->
+    <form id="surveyForm" class="survey-form" novalidate>
+
+      <div class="question-card" data-index="0">
+        <span class="q-number">01</span>
+        <label class="q-label">
+          Які ігрові жанри вам найбільше подобаються і чому?
+        </label>
+        <textarea class="q-input" name="q1" rows="3"
+          placeholder="Наприклад: RPG — люблю глибокий сюжет та розвиток персонажа…"></textarea>
+        <div class="char-counter"><span class="char-count">0</span> символів</div>
+      </div>
+
+      <div class="question-card" data-index="1">
+        <span class="q-number">02</span>
+        <label class="q-label">
+          Скільки годин на тиждень ви витрачаєте на ігри та на яких платформах?
+        </label>
+        <textarea class="q-input" name="q2" rows="3"
+          placeholder="Наприклад: близько 10–15 годин, переважно на PC та PS5…"></textarea>
+        <div class="char-counter"><span class="char-count">0</span> символів</div>
+      </div>
+
+      <div class="question-card" data-index="2">
+        <span class="q-number">03</span>
+        <label class="q-label">
+          Яка гра справила на вас найбільше враження і що саме вас захопило?
+        </label>
+        <textarea class="q-input" name="q3" rows="3"
+          placeholder="Наприклад: The Witcher 3 — неймовірний відкритий світ і живі персонажі…"></textarea>
+        <div class="char-counter"><span class="char-count">0</span> символів</div>
+      </div>
+
+      <div class="question-card" data-index="3">
+        <span class="q-number">04</span>
+        <label class="q-label">
+          Як ви ставитесь до монетизації в іграх (DLC, мікротранзакції, battle pass)?
+        </label>
+        <textarea class="q-input" name="q4" rows="3"
+          placeholder="Наприклад: нормально сприймаю косметичні DLC, але pay-to-win вважаю неприйнятним…"></textarea>
+        <div class="char-counter"><span class="char-count">0</span> символів</div>
+      </div>
+
+      <div class="question-card" data-index="4">
+        <span class="q-number">05</span>
+        <label class="q-label">
+          Які тенденції в ігровій індустрії вас найбільше хвилюють або надихають?
+        </label>
+        <textarea class="q-input" name="q5" rows="3"
+          placeholder="Наприклад: розвиток VR, ШІ-генерація контенту, незалежні студії…"></textarea>
+        <div class="char-counter"><span class="char-count">0</span> символів</div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="clearBtn" class="btn btn-ghost">Очистити</button>
+        <button type="submit" id="submitBtn" class="btn btn-primary">
+          <span class="btn-icon">💾</span> Зберегти відповіді
+        </button>
+      </div>
+    </form>
+
+    <!-- SUCCESS TOAST -->
+    <div class="toast" id="toast">
+      <span class="toast-icon">✅</span>
+      <span id="toastMessage">Відповіді збережено!</span>
+    </div>
+
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
